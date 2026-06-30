@@ -186,8 +186,14 @@ lim = max(abs(s1), abs(s2), Sy) * 1.4
 # Envoltória de Von Mises: elipse no espaço σ1–σ2
 # Equação: σ1² - σ1·σ2 + σ2² = Sy²
 vm_theta = np.linspace(0, 2*np.pi, 360)
-vm_ex = Sy * np.cos(vm_theta) + Sy/2 * np.sin(vm_theta)
-vm_ey = Sy * np.sqrt(3)/2 * np.sin(vm_theta)
+# Parametrização correta: rotaciona uma elipse alinhada aos eixos principais
+# da forma quadrática s1² - s1·s2 + s2² = Sy² (autovalores 1.5 e 0.5)
+a_vm = Sy / np.sqrt(0.5)   # semi-eixo maior, direção (1,1)
+b_vm = Sy / np.sqrt(1.5)   # semi-eixo menor, direção (1,-1)
+u_vm = a_vm * np.cos(vm_theta)
+v_vm = b_vm * np.sin(vm_theta)
+vm_ex = (u_vm + v_vm) / np.sqrt(2)
+vm_ey = (u_vm - v_vm) / np.sqrt(2)
 ax2.plot(vm_ex, vm_ey, color="#4FC3F7", lw=2, label="Von Mises")
 
 # Envoltória de Tresca: hexágono no espaço σ1–σ2
