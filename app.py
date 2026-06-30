@@ -193,8 +193,8 @@ ax2.plot(vm_ex, vm_ey, color="#4FC3F7", lw=2, label="Von Mises")
 # Envoltória de Tresca: hexágono no espaço σ1–σ2
 # Definido pelos 6 vértices do hexágono de Tresca
 hex_pts = np.array([
-    [ Sy,    0], [ Sy/2,  Sy/2], [-Sy/2,  Sy/2],
-    [-Sy,    0], [-Sy/2, -Sy/2], [ Sy/2, -Sy/2], [Sy, 0]
+    [ Sy,  Sy], [ Sy,   0], [  0, -Sy],
+    [-Sy, -Sy], [-Sy,   0], [  0,  Sy], [Sy, Sy]
 ])
 ax2.plot(hex_pts[:,0], hex_pts[:,1], color="#FFD54F", lw=2, label="Tresca")
 
